@@ -1,4 +1,6 @@
 import mongoose from "mongoose";
+import dns from "node:dns";
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 export async function connectDB() {
   const uri = process.env.DATABASE_URL;
@@ -11,7 +13,16 @@ export async function connectDB() {
 
   mongoose.set("strictQuery", true);
 
-  await mongoose.connect(uri);
+  try {
+    await mongoose.connect(uri);
+  } catch (err) {
+    if (err.code === "ECONNREFUSED" && err.syscall === "querySrv") {
+      throw new Error(
+        "Could not resolve the MongoDB Atlas SRV DNS record (querySrv ECONNREFUSED).",
+      );
+    }
+    throw err;
+  }
 
   console.log(`[db] connected -> ${mongoose.connection.name}`);
 
