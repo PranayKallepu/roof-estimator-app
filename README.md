@@ -7,9 +7,7 @@ A full-stack app with two surfaces backed by one API and database:
 
 ## Live Deployment
 
-- Public Estimator: `<add live URL here>`
-- Owner Panel: `<add live URL here>/admin`
-- API: `<add live URL here>`
+- ### [Project-Live-URL](https://roof-estimator-app.netlify.app)
 
 ## Stack
 
@@ -41,7 +39,7 @@ roof-estimator-monorepo/
 ### 1. Clone and install
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/PranayKallepu/roof-estimator-app
 cd roof-estimator-monorepo
 npm run install:all
 ```
