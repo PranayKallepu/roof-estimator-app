@@ -9,9 +9,11 @@ import adminRoutes from "./routes/admin.js";
 
 const app = express();
 
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
-  .split(",")
-  .map((o) => o.trim());
+const allowedOrigins = process.env.CLIENT_ORIGIN
+  ? true
+  : (process.env.CLIENT_ORIGIN || "http://localhost:5173")
+      .split(",")
+      .map((o) => o.trim());
 
 app.use(
   cors({
@@ -19,6 +21,7 @@ app.use(
     credentials: true,
   }),
 );
+
 app.use(express.json());
 app.use(cookieParser());
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../../services/api.js";
 import QuestionField from "../dynamic/QuestionField.jsx";
 
@@ -105,6 +106,15 @@ export default function EstimatorWizard() {
 
   return (
     <div className="max-w-xl mx-auto">
+      <div className="flex justify-end mb-2">
+        <Link
+          to="/admin/login"
+          className="text-xs font-medium text-slate-400 hover:text-slate-700 transition"
+        >
+          Owner login →
+        </Link>
+      </div>
+
       <div className="mb-8">
         <p className="font-display text-shingle-500 uppercase tracking-[0.2em] text-sm mb-1">
           {config.business?.name}
