@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { AdminUser } from "../models/AdminUser.js";
+import { AdminUser } from "../models/Adminuser.js";
 import {
   signOwnerToken,
   setOwnerCookie,
